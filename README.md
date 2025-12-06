@@ -79,6 +79,70 @@ Cuando Claude AI decide crear el carrito de la compra en la web de Mercadona, en
 
 Como se mencionó anteriormente, no busca ser un proyecto para uso público, por lo tanto se considera como terminado si bien quedan muchas mejoras posibles. El objetivo es mostrar un proyecto completamente funcional que integre tecnologías de RAG (Retrieval-Augmented Generation) con Claude AI y API públicas.
 
+## MCP Mejores Prácticas
+
+Este proyecto ahora incluye documentación completa sobre las mejores prácticas de MCP basadas en las guías oficiales de Anthropic:
+
+### 📚 Documentación Disponible
+
+- **[MCP_BEST_PRACTICES.md](./MCP_BEST_PRACTICES.md)** - Guía completa de mejores prácticas incluyendo:
+  - Ejecución de código con MCP para eficiencia de tokens (reducción del 98.7%)
+  - Patrones de descubrimiento de herramientas (`defer_loading`)
+  - Operaciones que preservan la privacidad
+  - Consideraciones de arquitectura
+
+- **[SECURITY.md](./SECURITY.md)** - Consideraciones de seguridad para implementaciones MCP:
+  - Requisitos de sandboxing (Docker, límites de recursos)
+  - Validación de entrada y sanitización
+  - Registro de auditoría y limitación de tasa
+  - Monitoreo y respuesta a incidentes
+
+- **[docker-compose.yml](./docker-compose.yml)** - Configuración de seguridad mejorada:
+  - Límites de recursos (memoria, CPU, PIDs)
+  - Sistema de archivos de solo lectura
+  - Opciones de seguridad del contenedor
+  - Aislamiento de red
+
+### 🔧 Utilidades y Ejemplos
+
+- **[mcp_server_enhanced_example.py](./mcp_app/src/mcp_server_enhanced_example.py)** - Servidor MCP mejorado que demuestra:
+  - Validación de entrada en todas las herramientas
+  - Registro de auditoría automático
+  - Limitación de tasa para prevenir abuso
+  - Operaciones por lotes para eficiencia de tokens
+  - Manejo adecuado de errores
+
+- **[utils_validation.py](./mcp_app/src/utils_validation.py)** - Utilidades de validación reutilizables:
+  - Validadores de cadenas, enteros y listas
+  - Validadores especializados para productos
+  - Sanitización de entrada
+
+### 🎯 Principales Beneficios
+
+Según la investigación de Anthropic sobre ejecución de código con MCP:
+
+- **98.7% reducción en consumo de tokens** (150,000 → 2,000 tokens en flujos complejos)
+- **60% ejecución más rápida** en flujos de trabajo con múltiples herramientas
+- **Mejor privacidad**: Los datos sensibles permanecen en el entorno de ejecución
+- **Escalabilidad**: Manejo de 1000s de herramientas a través de descubrimiento dinámico
+
+### ⚠️ Consideraciones de Seguridad
+
+El código generado por IA tiene una **tasa de vulnerabilidad del 43%** según las pruebas de Anthropic. Los despliegues de producción requieren:
+
+- ✅ Contenedores Docker con límites de recursos
+- ✅ Validación de entrada en todos los puntos de entrada
+- ✅ Registro de auditoría de todas las ejecuciones de herramientas
+- ✅ Limitación de tasa para prevenir abuso
+- ✅ Monitoreo y alertas de seguridad
+
+### 📖 Referencias
+
+Basado en las guías oficiales de ingeniería de Anthropic:
+- [Code execution with MCP: Building more efficient agents](https://www.anthropic.com/engineering/code-execution-with-mcp)
+- [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)
+- [Claude Code: Best practices for agentic coding](https://www.anthropic.com/engineering/claude-code-best-practices)
+
 ## Instalación y uso
 
 Para detalles sobre cómo instalar y usar el sistema, contacta conmigo por LinkedIn.
@@ -172,6 +236,70 @@ When Claude AI decides to create a shopping cart on the Mercadona website, it se
 ## Project Status
 
 As mentioned, this project is not intended for public use, so it is considered complete, although there is room for many improvements. The goal is to demonstrate a fully functional project integrating RAG (Retrieval-Augmented Generation) technologies with Claude AI and public APIs.
+
+## MCP Best Practices
+
+This project now includes comprehensive documentation on MCP best practices based on Anthropic's official engineering guidance:
+
+### 📚 Available Documentation
+
+- **[MCP_BEST_PRACTICES.md](./MCP_BEST_PRACTICES.md)** - Complete best practices guide including:
+  - Code execution with MCP for token efficiency (98.7% reduction)
+  - Tool discovery patterns (`defer_loading`)
+  - Privacy-preserving operations
+  - Architecture considerations
+
+- **[SECURITY.md](./SECURITY.md)** - Security considerations for MCP implementations:
+  - Sandboxing requirements (Docker, resource limits)
+  - Input validation and sanitization
+  - Audit logging and rate limiting
+  - Monitoring and incident response
+
+- **[docker-compose.yml](./docker-compose.yml)** - Enhanced security configuration:
+  - Resource limits (memory, CPU, PIDs)
+  - Read-only filesystem
+  - Container security options
+  - Network isolation
+
+### 🔧 Utilities and Examples
+
+- **[mcp_server_enhanced_example.py](./mcp_app/src/mcp_server_enhanced_example.py)** - Enhanced MCP server demonstrating:
+  - Input validation on all tools
+  - Automatic audit logging
+  - Rate limiting to prevent abuse
+  - Batch operations for token efficiency
+  - Proper error handling
+
+- **[utils_validation.py](./mcp_app/src/utils_validation.py)** - Reusable validation utilities:
+  - String, integer, and list validators
+  - Specialized product validators
+  - Input sanitization
+
+### 🎯 Key Benefits
+
+Based on Anthropic's research on code execution with MCP:
+
+- **98.7% reduction in token consumption** (150,000 → 2,000 tokens in complex workflows)
+- **60% faster execution** in multi-tool workflows
+- **Better privacy**: Sensitive data stays in execution environment
+- **Scalability**: Handle 1000s of tools through dynamic discovery
+
+### ⚠️ Security Considerations
+
+AI-generated code has a **43% vulnerability rate** according to Anthropic's testing. Production deployments require:
+
+- ✅ Docker containers with resource limits
+- ✅ Input validation at all entry points
+- ✅ Audit logging of all tool executions
+- ✅ Rate limiting to prevent abuse
+- ✅ Security monitoring and alerting
+
+### 📖 References
+
+Based on Anthropic's official engineering guides:
+- [Code execution with MCP: Building more efficient agents](https://www.anthropic.com/engineering/code-execution-with-mcp)
+- [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)
+- [Claude Code: Best practices for agentic coding](https://www.anthropic.com/engineering/claude-code-best-practices)
 
 ## Installation and Usage
 
